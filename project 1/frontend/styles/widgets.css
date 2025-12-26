@@ -1,0 +1,697 @@
+/* Общие стили виджетов */
+.widget {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.dark-theme .widget {
+    background: rgba(45, 55, 72, 0.95);
+}
+
+.widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.widget-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: var(--text-color);
+}
+
+.widget-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.widget-action {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 16px;
+    transition: var(--transition);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+.widget-action:hover {
+    color: var(--primary-color);
+    background: rgba(102, 126, 234, 0.1);
+}
+
+/* Виджет погоды */
+.weather-widget .weather-icon {
+    font-size: 48px;
+    color: var(--warning-color);
+    margin-bottom: 10px;
+}
+
+.weather-widget .temp {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.weather-widget .location {
+    color: var(--text-light);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.weather-widget .weather-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.weather-widget .weather-detail {
+    text-align: center;
+    flex: 1;
+}
+
+.weather-widget .weather-detail i {
+    font-size: 20px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.weather-widget .weather-detail p {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.weather-widget .weather-detail .value {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.weather-widget .forecast {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.weather-widget .forecast-day {
+    text-align: center;
+    flex: 1;
+}
+
+.weather-widget .forecast-day .day {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.weather-widget .forecast-day .forecast-icon {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.weather-widget .forecast-day .forecast-temp {
+    font-weight: 600;
+}
+
+/* Виджет календаря */
+.calendar-widget .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-widget .month-year {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.calendar-widget .nav-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.calendar-widget .nav-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.calendar-widget .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.calendar-widget .calendar-day {
+    text-align: center;
+    padding: 8px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.calendar-widget .calendar-day.header {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: default;
+}
+
+.calendar-widget .calendar-day.today {
+    background: rgba(102, 126, 234, 0.2);
+    color: var(--primary-color);
+}
+
+.calendar-widget .calendar-day.event {
+    background: rgba(102, 126, 234, 0.1);
+    position: relative;
+}
+
+.calendar-widget .calendar-day.event::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.calendar-widget .calendar-day:hover:not(.header) {
+    background: rgba(102, 126, 234, 0.1);
+}
+
+.calendar-widget .events-list {
+    margin-top: 15px;
+}
+
+.calendar-widget .event-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-widget .event-item:last-child {
+    border-bottom: none;
+}
+
+.calendar-widget .event-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary-color);
+}
+
+.calendar-widget .event-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.calendar-widget .event-time {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* Виджет новостей */
+.news-widget .news-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.news-widget .news-item:last-child {
+    border-bottom: none;
+}
+
+.news-widget .news-item:hover {
+    background: rgba(102, 126, 234, 0.05);
+    margin: 0 -15px;
+    padding: 15px;
+}
+
+.news-widget .news-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-size: 15px;
+}
+
+.news-widget .news-source {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.news-widget .news-time {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* Виджет финансов */
+.finance-widget .currency {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.finance-widget .currency:last-child {
+    border-bottom: none;
+}
+
+.finance-widget .currency-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.finance-widget .currency-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.finance-widget .usd {
+    background: linear-gradient(135deg, var(--success-color), #27ae60);
+}
+
+.finance-widget .eur {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.finance-widget .btc {
+    background: linear-gradient(135deg, var(--warning-color), #e67e22);
+}
+
+.finance-widget .eth {
+    background: linear-gradient(135deg, #8e44ad, #9b59b6);
+}
+
+.finance-widget .currency-name {
+    font-weight: 600;
+}
+
+.finance-widget .currency-code {
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+.finance-widget .currency-rate {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.finance-widget .currency-change {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.finance-widget .positive {
+    color: var(--success-color);
+}
+
+.finance-widget .negative {
+    color: var(--danger-color);
+}
+
+/* Виджет задач */
+.tasks-widget .task {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tasks-widget .task:last-child {
+    border-bottom: none;
+}
+
+.tasks-widget .task-checkbox {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.tasks-widget .task-checkbox:hover {
+    border-color: var(--primary-color);
+}
+
+.tasks-widget .task-checkbox.checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.tasks-widget .task-text {
+    flex: 1;
+    font-weight: 500;
+}
+
+.tasks-widget .task-text.completed {
+    text-decoration: line-through;
+    color: var(--text-light);
+}
+
+.tasks-widget .task-priority {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+}
+
+.tasks-widget .add-task {
+    margin-top: 20px;
+}
+
+.tasks-widget .add-task input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: var(--transition);
+}
+
+.tasks-widget .add-task input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Виджет цитаты */
+.quote-widget .quote-text {
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.quote-widget .quote-text::before {
+    content: '"';
+    font-size: 40px;
+    color: var(--primary-color);
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    opacity: 0.3;
+}
+
+.quote-widget .quote-author {
+    text-align: right;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.quote-widget .quote-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.quote-widget .quote-tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+    border-radius: 12px;
+}
+
+/* Статистика виджетов */
+.stats-widget .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stats-widget .stat-item {
+    background: rgba(102, 126, 234, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.stats-widget .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stats-widget .stat-label {
+    font-size: 14px;
+    color: var(--text-light);
+}
+.weather-widget .demo-badge {
+    background: #f39c12;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: normal;
+}
+
+.weather-widget .current-weather {
+    text-align: center;
+    padding: 15px 0;
+}
+
+.weather-widget .temp-large {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--primary-color);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.weather-widget .weather-desc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.weather-widget .weather-desc i {
+    font-size: 24px;
+    color: #f39c12;
+}
+
+.weather-widget .location {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.weather-widget .weather-details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.weather-widget .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--widget-bg-light);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.weather-widget .detail-item i {
+    color: var(--primary-color);
+    width: 20px;
+}
+
+.weather-widget .detail-item span {
+    flex-grow: 1;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.weather-widget .detail-item strong {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.weather-widget .forecast-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.weather-widget .forecast-section h4 {
+    margin-bottom: 15px;
+    color: var(--text-color);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.weather-widget .forecast-days {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.weather-widget .forecast-day {
+    text-align: center;
+    padding: 10px;
+    background: var(--widget-bg-light);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.weather-widget .forecast-day .day-name {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.weather-widget .forecast-day .day-icon {
+    font-size: 20px;
+    color: #f39c12;
+    margin-bottom: 8px;
+}
+
+.weather-widget .forecast-day .day-temp {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.weather-widget .forecast-day .day-high {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.weather-widget .forecast-day .day-low {
+    color: var(--text-light);
+}
+
+.weather-widget .weather-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.weather-widget .sun-times {
+    display: flex;
+    gap: 15px;
+    color: var(--text-light);
+}
+
+.weather-widget .sun-times i {
+    margin-right: 4px;
+}
+
+.weather-widget .update-time {
+    color: var(--text-light);
+}
+
+.weather-widget .api-hint {
+    margin-top: 15px;
+    padding: 10px;
+    background: #e3f2fd;
+    border-radius: 6px;
+    border-left: 4px solid #2196f3;
+    font-size: 11px;
+    color: #1565c0;
+}
+
+.weather-widget .api-hint i {
+    margin-right: 8px;
+}
+
+.weather-widget .error-message {
+    text-align: center;
+    padding: 30px 20px;
+    color: #d32f2f;
+}
+
+.weather-widget .error-message i {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.weather-widget .loading {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.weather-widget .loading .spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

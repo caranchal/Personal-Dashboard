@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Персональный Дашборд</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS файлы -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/widgets.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="styles/user.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    
+    <style>
+        /* Дополнительные стили */
+        .welcome-message {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .welcome-message h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .quick-tips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .tip {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dashboard-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-placeholder i {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .dashboard-placeholder h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-placeholder p {
+            color: #666;
+            margin-bottom: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .dark-theme .welcome-message,
+        .dark-theme .dashboard-placeholder {
+            background: rgba(45, 55, 72, 0.9);
+            color: #f8f9fa;
+        }
+        
+        .dark-theme .welcome-message h3,
+        .dark-theme .dashboard-placeholder h3 {
+            color: #a3bffa;
+        }
+        
+        .dark-theme .tip {
+            background: rgba(163, 191, 250, 0.1);
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <h1>Персональный Дашборд</h1>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <div class="avatar">G</div>
+                    <div class="user-details">
+                        <p class="user-name">Гость</p>
+                        <p class="user-email">Не авторизован</p>
+                        <a href="login.html" class="login-link" style="color: #667eea; font-size: 12px;">
+                            <i class="fas fa-sign-in-alt"></i> Войти
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Панель управления -->
+        <section class="control-panel">
+            <div class="dashboard-title">
+                <h2 id="dashboard-name">Ваш Персональный Дашборд</h2>
+                <div class="last-update">
+                    <i class="far fa-clock"></i>
+                    Последнее обновление: <span id="last-updated-time">--:--</span>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="add-widget-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить виджет
+                </button>
+                <button id="refresh-btn" class="btn btn-secondary">
+                    <i class="fas fa-sync-alt"></i> Обновить
+                </button>
+                <button id="settings-btn" class="btn btn-secondary">
+                    <i class="fas fa-cog"></i> Настройки
+                </button>
+            </div>
+        </section>
+
+        <!-- Контент дашборда -->
+        <main id="dashboard-content">
+            <!-- Сообщение о загрузке -->
+            <div id="loading-message" class="loading">
+                <div class="spinner"></div>
+                <p>Загрузка дашборда...</p>
+            </div>
+            
+            <!-- Сетка виджетов -->
+            <div id="dashboard-grid" class="dashboard-grid">
+                <!-- Виджеты будут загружены динамически через JavaScript -->
+            </div>
+            
+            <!-- Приветственное сообщение для неавторизованных пользователей -->
+            <div id="guest-message" class="dashboard-placeholder" style="display: none;">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Добро пожаловать в ваш персональный дашборд!</h3>
+                <p>Для доступа ко всем функциям дашборда, пожалуйста, войдите в систему.</p>
+                <div style="margin-top: 20px;">
+                    <a href="login.html" class="btn btn-primary" style="margin-right: 10px;">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </a>
+                    <a href="register.html" class="btn btn-secondary">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </a>
+                </div>
+                <div class="quick-tips" style="margin-top: 30px;">
+                    <div class="tip"><i class="fas fa-lightbulb"></i> Демо доступ: admin / admin123</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Подвал -->
+        <footer class="footer">
+            <div class="footer-links">
+                <a href="#" id="add-widget-link">Добавить виджет</a>
+                <a href="#" id="settings-link">Настройки</a>
+                <a href="help.html">Помощь</a>
+                <a href="about.html">О проекте</a>
+            </div>
+            <div class="footer-status">
+                <span id="current-time">--:--</span> | 
+                Статус API: <span id="api-status">Проверка...</span> | 
+                <span id="widget-count">0 виджетов</span>
+            </div>
+            <div class="footer-copyright">
+                © 2024 Персональный Дашборд | Версия 1.0.0
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно добавления виджетов -->
+    <div id="add-widget-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Добавить виджет</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Выберите виджет, который хотите добавить на дашборд:</p>
+                
+                <div class="widgets-gallery">
+                    <!-- Виджеты будут загружены динамически -->
+                </div>
+                
+                <div class="quick-tips" style="margin-top: 20px;">
+                    <div class="tip"><i class="fas fa-lightbulb"></i> Вы можете перетаскивать виджеты</div>
+                    <div class="tip"><i class="fas fa-lightbulb"></i> Настройте порядок виджетов в настройках</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно настроек -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Настройки</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h4><i class="fas fa-palette"></i> Внешний вид</h4>
+                    <div class="form-group">
+                        <label>Тема оформления:</label>
+                        <div class="theme-options">
+                            <button class="theme-btn active" data-theme="light">
+                                <i class="fas fa-sun"></i> Светлая
+                            </button>
+                            <button class="theme-btn" data-theme="dark">
+                                <i class="fas fa-moon"></i> Темная
+                            </button>
+                            <button class="theme-btn" data-theme="auto">
+                                <i class="fas fa-adjust"></i> Авто
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4><i class="fas fa-cloud-sun"></i> Погода</h4>
+                    <div class="form-group">
+                        <label for="weather-city">Город для погоды:</label>
+                        <input type="text" id="weather-city" placeholder="Например: Москва" value="Москва">
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4><i class="fas fa-chart-line"></i> Финансы</h4>
+                    <div class="form-group">
+                        <label for="base-currency">Базовая валюта:</label>
+                        <select id="base-currency">
+                            <option value="RUB">Российский рубль (RUB)</option>
+                            <option value="USD">Доллар США (USD)</option>
+                            <option value="EUR">Евро (EUR)</option>
+                            <option value="GBP">Фунт стерлингов (GBP)</option>
+                            <option value="JPY">Японская иена (JPY)</option>
+                            <option value="CNY">Китайский юань (CNY)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4><i class="fas fa-sliders-h"></i> Другие настройки</h4>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="auto-refresh" checked>
+                            Автоматическое обновление (каждые 10 минут)
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="notifications" checked>
+                            Показывать уведомления
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="quick-tips">
+                    <div class="tip"><i class="fas fa-info-circle"></i> Изменения сохраняются автоматически</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="close-settings" class="btn btn-secondary">Отмена</button>
+                <button id="save-settings" class="btn btn-primary">Сохранить изменения</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript файлы -->
+    <script src="config.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/calendar.js"></script>
+    <script src="scripts/finance.js"></script>
+    <script src="scripts/tasks.js"></script>
+    <script src="scripts/weather.js"></script>
+    <script src="scripts/app.js"></script>
+   
+    
+    <script>
+        // Вспомогательные функции для работы с интерфейсом
+        document.addEventListener('DOMContentLoaded', function() {
+            // Обновление времени
+            function updateTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ru-RU', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                const dateString = now.toLocaleDateString('ru-RU', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                document.getElementById('current-time').textContent = timeString;
+            }
+            
+            // Обновление каждую минуту
+            updateTime();
+            setInterval(updateTime, 60000);
+            
+            // Проверка авторизации при загрузке
+            async function checkAuthStatus() {
+                const token = localStorage.getItem('token');
+                const user = localStorage.getItem('user');
+                
+                if (token && user) {
+                    try {
+                        // Проверяем валидность токена на сервере
+                        const response = await fetch('http://localhost:3000/api/verify-token', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ token })
+                        });
+                        
+                        if (response.ok) {
+                            const data = await response.json();
+                            if (data.valid) {
+                                // Пользователь авторизован
+                                const userData = JSON.parse(user);
+                                updateUserInfo(userData);
+                                showDashboard();
+                                return true;
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Ошибка проверки токена:', error);
+                    }
+                }
+                
+                // Пользователь не авторизован
+                showGuestMessage();
+                return false;
+            }
+            
+            // Обновление информации о пользователе
+            function updateUserInfo(user) {
+                const userInfo = document.querySelector('.user-info');
+                if (userInfo) {
+                    userInfo.innerHTML = `
+                        <div class="user-avatar">
+                            <div class="avatar">${user.username ? user.username.charAt(0).toUpperCase() : 'U'}</div>
+                            <div class="user-details">
+                                <p class="user-name">${user.username || 'Пользователь'}</p>
+                                <p class="user-email">${user.email || ''}</p>
+                                <button class="logout-btn" style="color: #667eea; background: none; border: none; cursor: pointer; font-size: 12px;">
+                                    <i class="fas fa-sign-out-alt"></i> Выйти
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Добавляем обработчик выхода
+                    userInfo.querySelector('.logout-btn').addEventListener('click', () => {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('user');
+                        window.location.reload();
+                    });
+                }
+                
+                // Обновляем название дашборда
+                const dashboardName = document.getElementById('dashboard-name');
+                if (dashboardName && user.username) {
+                    dashboardName.textContent = `Дашборд ${user.username}`;
+                }
+            }
+            
+            // Показать сообщение для гостя
+            function showGuestMessage() {
+                document.getElementById('loading-message').style.display = 'none';
+                document.getElementById('dashboard-grid').style.display = 'none';
+                document.getElementById('guest-message').style.display = 'block';
+                
+                // Скрываем кнопки управления для гостей
+                document.getElementById('add-widget-btn').style.display = 'none';
+                document.getElementById('refresh-btn').style.display = 'none';
+                document.getElementById('settings-btn').style.display = 'none';
+                
+                // Обновляем счетчик виджетов
+                document.getElementById('widget-count').textContent = '0 виджетов (требуется вход)';
+            }
+            
+            // Показать дашборд
+            function showDashboard() {
+                document.getElementById('loading-message').style.display = 'none';
+                document.getElementById('guest-message').style.display = 'none';
+                document.getElementById('dashboard-grid').style.display = 'grid';
+                
+                // Показываем кнопки управления
+                document.getElementById('add-widget-btn').style.display = 'flex';
+                document.getElementById('refresh-btn').style.display = 'flex';
+                document.getElementById('settings-btn').style.display = 'flex';
+                
+                // Загружаем демо-виджеты для авторизованных пользователей
+                loadDemoWidgets();
+            }
+            
+            // Загрузка демо-виджетов
+            function loadDemoWidgets() {
+                const grid = document.getElementById('dashboard-grid');
+                
+                // Создаем демо-виджеты
+                const demoWidgets = [
+                    {
+                        type: 'weather',
+                        title: 'Погода',
+                        icon: 'fa-cloud-sun',
+                        content: '<div class="weather-demo">Текущая погода: 22°C, солнечно</div>'
+                    },
+                    {
+                        type: 'finance',
+                        title: 'Финансы',
+                        icon: 'fa-chart-line',
+                        content: '<div class="finance-demo">USD/RUB: 92.5 (+0.5%)</div>'
+                    },
+                    {
+                        type: 'tasks',
+                        title: 'Задачи',
+                        icon: 'fa-tasks',
+                        content: '<div class="tasks-demo">3 активные задачи</div>'
+                    },
+                    {
+                        type: 'calendar',
+                        title: 'Календарь',
+                        icon: 'fa-calendar-alt',
+                        content: '<div class="calendar-demo">Сегодня: 25 декабря</div>'
+                    }
+                ];
+                
+                grid.innerHTML = demoWidgets.map(widget => `
+                    <div class="widget">
+                        <div class="widget-header">
+                            <div class="widget-title">
+                                <i class="fas ${widget.icon}"></i>
+                                <h3>${widget.title}</h3>
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            ${widget.content}
+                            <p style="color: var(--text-light); font-size: 12px; text-align: center; margin-top: 10px;">
+                                Для полного функционала требуется настройка API ключей
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Обновляем счетчик виджетов
+                document.getElementById('widget-count').textContent = `${demoWidgets.length} демо-виджета`;
+            }
+            
+            // Проверка статуса API
+            async function checkApiStatus() {
+                const statusElement = document.getElementById('api-status');
+                
+                try {
+                    // Проверяем доступность сервера
+                    const response = await fetch('http://localhost:3000/api/health');
+                    if (response.ok) {
+                        statusElement.textContent = 'Сервер доступен';
+                        statusElement.style.color = '#2ecc71';
+                    } else {
+                        statusElement.textContent = 'Сервер недоступен';
+                        statusElement.style.color = '#f39c12';
+                    }
+                } catch (error) {
+                    statusElement.textContent = 'Сервер недоступен';
+                    statusElement.style.color = '#f39c12';
+                }
+            }
+            
+            // Обработчики для модальных окон
+            function setupModalHandlers() {
+                const addWidgetBtn = document.getElementById('add-widget-btn');
+                const settingsBtn = document.getElementById('settings-btn');
+                const refreshBtn = document.getElementById('refresh-btn');
+                const closeModalButtons = document.querySelectorAll('.close-modal');
+                const addWidgetModal = document.getElementById('add-widget-modal');
+                const settingsModal = document.getElementById('settings-modal');
+                
+                // Открытие модальных окон
+                if (addWidgetBtn) {
+                    addWidgetBtn.addEventListener('click', () => {
+                        addWidgetModal.classList.add('active');
+                    });
+                }
+                
+                if (settingsBtn) {
+                    settingsBtn.addEventListener('click', () => {
+                        settingsModal.classList.add('active');
+                    });
+                }
+                
+                // Закрытие модальных окон
+                closeModalButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        addWidgetModal.classList.remove('active');
+                        settingsModal.classList.remove('active');
+                    });
+                });
+                
+                // Закрытие по клику вне модального окна
+                window.addEventListener('click', (e) => {
+                    if (e.target === addWidgetModal) {
+                        addWidgetModal.classList.remove('active');
+                    }
+                    if (e.target === settingsModal) {
+                        settingsModal.classList.remove('active');
+                    }
+                });
+                
+                // Обновление виджетов
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', function() {
+                        const originalHTML = this.innerHTML;
+                        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Обновление...';
+                        this.disabled = true;
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.disabled = false;
+                            
+                            // Показать сообщение об успешном обновлении
+                            showMessage('Дашборд успешно обновлен', 'success');
+                            
+                            // Обновить время последнего обновления
+                            const now = new Date();
+                            const timeString = now.toLocaleTimeString('ru-RU', { 
+                                hour: '2-digit', 
+                                minute: '2-digit' 
+                            });
+                            document.getElementById('last-updated-time').textContent = timeString;
+                            
+                        }, 1500);
+                    });
+                }
+                
+                // Сохранение настроек
+                const saveSettingsBtn = document.getElementById('save-settings');
+                if (saveSettingsBtn) {
+                    saveSettingsBtn.addEventListener('click', function() {
+                        // Здесь будет логика сохранения настроек
+                        settingsModal.classList.remove('active');
+                        showMessage('Настройки успешно сохранены', 'success');
+                    });
+                }
+                
+                // Закрытие настроек
+                const closeSettingsBtn = document.getElementById('close-settings');
+                if (closeSettingsBtn) {
+                    closeSettingsBtn.addEventListener('click', () => {
+                        settingsModal.classList.remove('active');
+                    });
+                }
+                
+                // Обработка выбора темы
+                document.querySelectorAll('.theme-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const theme = this.dataset.theme;
+                        if (theme === 'dark') {
+                            document.body.classList.add('dark-theme');
+                            document.body.classList.remove('light-theme');
+                        } else if (theme === 'light') {
+                            document.body.classList.add('light-theme');
+                            document.body.classList.remove('dark-theme');
+                        } else {
+                            // Авто тема
+                            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                                document.body.classList.add('dark-theme');
+                                document.body.classList.remove('light-theme');
+                            } else {
+                                document.body.classList.add('light-theme');
+                                document.body.classList.remove('dark-theme');
+                            }
+                        }
+                    });
+                });
+                
+                // Ссылки в подвале
+                document.getElementById('add-widget-link').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    addWidgetModal.classList.add('active');
+                });
+                
+                document.getElementById('settings-link').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    settingsModal.classList.add('active');
+                });
+            }
+            
+            // Показать сообщение
+            function showMessage(text, type = 'info') {
+                const message = document.createElement('div');
+                message.className = `message ${type}`;
+                message.innerHTML = `
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    <p>${text}</p>
+                `;
+                
+                const container = document.querySelector('.container');
+                container.insertBefore(message, container.children[1]);
+                
+                setTimeout(() => {
+                    message.remove();
+                }, 5000);
+            }
+            
+            // Инициализация
+            async function init() {
+                console.log('Инициализация дашборда...');
+                
+                // Настраиваем обработчики
+                setupModalHandlers();
+                
+                // Проверяем авторизацию
+                const isAuthenticated = await checkAuthStatus();
+                
+                // Проверяем статус API
+                checkApiStatus();
+                
+                // Обновляем время последнего обновления
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('ru-RU', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                document.getElementById('last-updated-time').textContent = timeString;
+                
+                console.log('Дашборд инициализирован');
+            }
+            
+            // Запускаем инициализацию
+            init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "users": {
+    "admin": {
+      "id": 1,
+      "username": "admin",
+      "email": "admin@example.com",
+      "password_hash": "$2a$10$cMEP0cNnuOpRrISbMlKnVOBLBX6hoIwwFU81G8IkKiB7Lm.N7YxoO",
+      "created_at": "2025-12-25T07:53:03.505Z",
+      "last_login": "2025-12-26T06:11:38.392Z"
+    },
+    "testuser": {
+      "id": 2,
+      "username": "testuser",
+      "email": "test@example.com",
+      "password_hash": "$2a$10$K1uJZYmncFlir0AzA8K4tOtp1CZ0tKMwHhUJQHbhsb8z3y2YTv0BK",
+      "created_at": "2025-12-25T07:54:42.810Z",
+      "last_login": null
+    },
+    "sdfsdfsd": {
+      "id": 3,
+      "username": "sdfsdfsd",
+      "email": "test@sdfsdfsdf.com",
+      "password_hash": "$2a$10$WBOUVvKJEjXYxqtDguXcKORV14pNcOAckVo1JDeswDf7JNQ88s.GO",
+      "created_at": "2025-12-25T09:52:40.214Z",
+      "last_login": null
+    },
+    "вfd": {
+      "id": 4,
+      "username": "вfd",
+      "email": "dsfs@example.com",
+      "password_hash": "$2a$10$xFq6ekVzpSq.XDcw9yPJaOaH9L1IT5rrEqEa6VPEU8DBSWbeLiUKy",
+      "created_at": "2025-12-25T10:05:21.207Z",
+      "last_login": null
+    },
+    "testuserdfg": {
+      "id": 5,
+      "username": "testuserdfg",
+      "email": "test@exfdgdfgample.com",
+      "password_hash": "$2a$10$B/ZxKAfToJoNkA8km0DeYO0ALx/Soc4EpYeqaZ4HXxZplVD.Pt6nO",
+      "created_at": "2025-12-25T11:17:30.415Z",
+      "last_login": null
+    },
+    "nikita": {
+      "id": 6,
+      "username": "nikita",
+      "email": "nikita@gmail.com",
+      "password_hash": "$2a$10$Rk4XubITNU0di9BqUmv97ehQZBPnrMGWqG4fEts0oP8ozQ8flTBZi",
+      "created_at": "2025-12-25T12:34:34.233Z",
+      "last_login": "2025-12-25T12:35:10.553Z"
+    },
+    "Мирон": {
+      "id": 7,
+      "username": "Мирон",
+      "email": "abrik@gmail.com",
+      "password_hash": "$2a$10$UkqAVlgj84zel.lg3IQgKOOdM6w.vKsRCcn35TIA9Wg8OyvXs50NO",
+      "created_at": "2025-12-25T17:05:59.863Z",
+      "last_login": null
+    },
+    "testdfgdgfuser": {
+      "id": 8,
+      "username": "testdfgdgfuser",
+      "email": "tesfdgdfgt@example.com",
+      "password_hash": "$2a$10$D8Ey4r2m5csEn1AV3/3B2OUQm.7nrH8Ou7Lbn7w0PR6cAB/NLmlDm",
+      "created_at": "2025-12-25T17:10:22.798Z",
+      "last_login": null
+    },
+    "testusersfgdfgdf": {
+      "id": 9,
+      "username": "testusersfgdfgdf",
+      "email": "tedfgdfgdfgt@example.com",
+      "password_hash": "$2a$10$U95sq/FQzzVhzRdrri.2Hu2SCSPQMyJU3eYNqSVI3HiUSDezH9MXG",
+      "created_at": "2025-12-25T17:16:51.543Z",
+      "last_login": null
+    },
+    "testuserdfgdfgdfsgdfg": {
+      "id": 10,
+      "username": "testuserdfgdfgdfsgdfg",
+      "email": "testdfgdfgdgreger@example.com",
+      "password_hash": "$2a$10$3ih9pIOS2JFIVCwOWXVpF.i289YvcuUEiTlCbYdgZDu9y0JPjoB2q",
+      "created_at": "2025-12-25T17:18:35.113Z",
+      "last_login": null
+    }
+  },
+  "settings": {
+    "1": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "2": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "3": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "4": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "5": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "6": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "7": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "8": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "9": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    },
+    "10": {
+      "theme": "light",
+      "city": "Moscow",
+      "currency": "RUB",
+      "widgets": [
+        "weather",
+        "finance",
+        "tasks",
+        "calendar"
+      ]
+    }
+  }
+}
